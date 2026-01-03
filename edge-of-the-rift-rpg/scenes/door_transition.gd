@@ -1,0 +1,23 @@
+extends Area2D
+
+@export var new_scene: PackedScene
+var player_inside := false
+
+func _ready():
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+
+func _on_body_entered(body):
+	if body.name == "Player":
+		player_inside = true
+
+func _on_body_exited(body):
+	if body.name == "Player":
+		player_inside = false
+
+func _input(event):
+	if player_inside and event.is_action_pressed("ui_accept"):
+		next_level()
+
+func next_level():
+	get_tree().change_scene_to_packed(new_scene)

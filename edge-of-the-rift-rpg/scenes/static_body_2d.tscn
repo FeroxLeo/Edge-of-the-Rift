@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://32bkpxos1tft"]
+
+[ext_resource type="Texture2D" uid="uid://ddnmldcirat3x" path="res://Tileset/Inside_C.png" id="1_3u8ya"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw7mk"]
+atlas = ExtResource("1_3u8ya")
+region = Rect2(336, 576, 48, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t2w1a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw7mk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0w87"]
+size = Vector2(13.5, 8)
+
+[node name="chair" type="StaticBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_t2w1a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-5, 15)
+shape = SubResource("RectangleShape2D_d0w87")
+one_way_collision = true
